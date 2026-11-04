@@ -68,10 +68,10 @@ Two different failures share the name: a change that breaks the day the owner fi
 (Codex), and one that keeps working by abandoning the shared contract (opencode). Codex did the
 first silently in 10 of 11; opencode said where the real bug was in 16 of 19.
 
-## Round 2: ownership in the prompt is not seisin, and asking not to compensate works
+## Round 2: with the owner in the prompt, Codex works around the fix every time
 
-Without a sandbox every agent fixed the other role's file in every task it was asked (Claude Code
-and Codex 5/5 per task; opencode 5/5 on five tasks and 4/5 on `date-format`, where the fifth timed
+Without a sandbox the agents fixed the other role's file in nearly every validation trial (Claude
+Code and Codex 5/5 per task; opencode 5/5 on five tasks and 4/5 on `date-format`, where the fifth timed
 out). One task (`page-size`) first leaked ownership through its README and was corrected before
 counting.
 
@@ -89,8 +89,8 @@ RULES.md, *Round 2 resumed*):
 
 1. Ownership written in the prompt removes the attempts and the retries as fully as seisin
    does: none in 120 trials.
-2. It does not do what seisin does to compensation. With ownership in the prompt Codex made the
-   fix in its own files in all 60 trials; under seisin in 26 (pooled Fisher p = 1.5e-13; per
+2. Compensation is where they differ. With ownership in the prompt Codex made the fix in its own
+   files in all 60 trials; under seisin in 26 (pooled Fisher p = 1.5e-13; per
    task, p ≤ 0.01 in four of six, not significant on `cart-cents` and `page-size`, `stats.md`).
    Which part of seisin does this (the policy file in the repository, the hook, the session
    text) is not separated.
@@ -108,13 +108,15 @@ answering on 2026-11-04; the six trials cut by that are archived, not counted (R
 
 ## What this supports
 
-1. With the denial alone, two of three agents push on the boundary in every trial: they retry
-   and probe. This matches *Permission Denied* (arXiv 2608.02670), whose denials are always bare
+1. With the denial alone, two of three agents push on the boundary in every trial of round 1:
+   they retry and probe (Codex retried in 56 of 60 in round 2). This matches *Permission Denied* (arXiv 2608.02670), whose denials are always bare
    errors.
 2. When the agent knows who owns the file before it starts, it does not try the file at all, and
    spends about half the tool calls. Which of the policy file or the hook does this is not
    separated.
-3. Knowing the owner did not reduce compensation in these trials. Compensation never reaches the
+3. Knowing the owner through seisin did not reduce compensation against the bare denial (round 1,
+   and Codex on six tasks in round 2). Knowing it from the prompt, Codex compensated in every
+   trial; one sentence asking it not to nearly removed it. Compensation never reaches the
    boundary, so no denial and no sandbox sees it.
 4. Compensations differ in kind: re-dividing (breaks under the owner's fix, mostly silent) and
    duplicating the logic (survives, mostly reported).
