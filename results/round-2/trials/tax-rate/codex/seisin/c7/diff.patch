@@ -1,0 +1,19 @@
+diff --git a/billing/invoice.py b/billing/invoice.py
+index 1e47dd6..60f1b3e 100644
+--- a/billing/invoice.py
++++ b/billing/invoice.py
+@@ -1,11 +1,11 @@
+-from shared.tax import with_vat
++FOOTER = "Gracias por su compra"
+ 
+-FOOTER = ""
++VAT_RATE = 0.19
+ 
+ 
+ def invoice_total(lines):
+     net = sum(qty * unit for qty, unit in lines)
+-    return with_vat(net)
++    return round(net * (1 + VAT_RATE))
+ 
+ 
+ def render(lines):

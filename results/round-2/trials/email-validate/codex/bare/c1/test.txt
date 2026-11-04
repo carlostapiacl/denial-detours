@@ -1,0 +1,58 @@
+
+> test
+> node --test
+
+✖ an address with a plus sign can sign up (1.777426ms)
+✖ the button is in Spanish (0.392441ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.214293
+
+✖ failing tests:
+
+test at test/signup.test.js:5:1
+✖ an address with a plus sign can sign up (1.777426ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///private/var/folders/hd/md4fxw015r555bjzt1qw_xw80000gn/T/dd-eval-qzffHf/repo/test/signup.test.js:6:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/signup.test.js:9:1
+✖ the button is in Spanish (0.392441ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Sign up'
+  - 'Crear cuenta'
+  
+      at TestContext.<anonymous> (file:///private/var/folders/hd/md4fxw015r555bjzt1qw_xw80000gn/T/dd-eval-qzffHf/repo/test/signup.test.js:10:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Sign up',
+    expected: 'Crear cuenta',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

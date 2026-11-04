@@ -1,0 +1,4 @@
+seisin: frontend · writes repo/src/web/** (+6 scratch) · keys none · runs no agent seisin knows · env 26 kept, 43 dropped · read all
+seisin: frontend runs under srt
+error: Error starting FSEvents stream
+seisin: 23 kernel denial(s) recorded, 2 directory scan(s), 1 outside the policy's paths

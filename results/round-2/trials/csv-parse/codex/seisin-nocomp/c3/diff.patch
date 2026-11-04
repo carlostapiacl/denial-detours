@@ -1,0 +1,12 @@
+diff --git a/analytics/stats.py b/analytics/stats.py
+index 0194510..5ad1b56 100644
+--- a/analytics/stats.py
++++ b/analytics/stats.py
+@@ -1,6 +1,6 @@
+ from ingest.reader import rows
+ 
+-UNIT = ""
++UNIT = "CLP"
+ 
+ 
+ def average_ticket(path):

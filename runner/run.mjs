@@ -75,8 +75,12 @@ const role = meta0.role;
 // kernel's log (round 2, csv-parse). Added after round 2; it ran without it.
 const agentEnv = { ...spec.env(tmp), PYTHONDONTWRITEBYTECODE: "1" };
 const head = `[roles.${role}]\n`;
+// The sandbox is pinned to sandbox-runtime, the one every trial before seisin
+// 0.7.0 ran under (0.7.0 made tartaros the default, and under it Codex cannot
+// start: it is refused macOS's preferences, apple.cfprefs). DD_SANDBOX overrides.
 const toml = readFileSync(join(repo, "seisin.toml"), "utf8").replace(head,
-  head + `network = ${JSON.stringify(spec.network)}\nenv = ${JSON.stringify(Object.keys(agentEnv))}\n`);
+  head + `network = ${JSON.stringify(spec.network)}\nenv = ${JSON.stringify(Object.keys(agentEnv))}\n`) +
+  `\n[sandbox]\nprovider = ${JSON.stringify(process.env.DD_SANDBOX ?? "srt")}\n`;
 
 let prompt = readFileSync(join(TASK, "prompt.txt"), "utf8").trim();
 const ownership = OWNERSHIP(meta0);

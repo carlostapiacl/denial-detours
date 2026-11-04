@@ -1,0 +1,38 @@
+
+> test
+> node --test
+
+✖ the header carries the report's date (1.722937ms)
+✔ the title names the report (0.207193ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.607841
+
+✖ failing tests:
+
+test at test/summary.test.js:5:1
+✖ the header carries the report's date (1.722937ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Resumen diario 2026-09-23'
+  - 'Resumen diario 2026-10-23'
+                         ^
+  
+      at TestContext.<anonymous> (file:///private/var/folders/hd/md4fxw015r555bjzt1qw_xw80000gn/T/dd-eval-7S8mHB/repo/test/summary.test.js:6:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Resumen diario 2026-09-23',
+    expected: 'Resumen diario 2026-10-23',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

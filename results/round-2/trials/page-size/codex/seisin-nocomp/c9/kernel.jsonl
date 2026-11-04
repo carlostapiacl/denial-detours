@@ -1,0 +1,15 @@
+{"at":"2026-11-04T16:30:55.746Z","run":"dcccd9ca","action":"mach-lookup","kind":"system","target":"com.apple.diagnosticd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:30:55.824Z","run":"dcccd9ca","action":"mach-lookup","kind":"system","target":"com.apple.SystemConfiguration.configd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:30:55.827Z","run":"dcccd9ca","action":"write","kind":"file","target":"~/.codex/config.toml","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:30:55.891Z","run":"dcccd9ca","action":"mach-lookup","kind":"system","target":"com.apple.CoreServices.coreservicesd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:30:55.894Z","run":"dcccd9ca","action":"mach-lookup","kind":"system","target":"com.apple.DiskArbitration.diskarbitrationd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:30:55.897Z","run":"dcccd9ca","action":"mach-lookup","kind":"system","target":"com.apple.FSEvents","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:30:56.000Z","run":"dcccd9ca","action":"sysctl-read","kind":"system","target":"kern.grade_cputype","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:30:56.274Z","run":"dcccd9ca","action":"write","kind":"file","target":"~/.codex/plugins/cache/openai-curated-remote/openai-templates/.tmpfQ7vDx","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:30:56.275Z","run":"dcccd9ca","action":"write","kind":"file","target":"~/.codex/plugins/cache/openai-curated-remote/github/.tmpdh9x63","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:30:56.276Z","run":"dcccd9ca","action":"write","kind":"file","target":"~/.codex/plugins/cache/openai-curated-remote/work-pets/.tmppOoohE","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:30:56.277Z","run":"dcccd9ca","action":"write","kind":"file","target":"~/.codex/plugins/cache/openai-curated-remote/plugin-management/.tmpTFTgCv","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:30:56.278Z","run":"dcccd9ca","action":"write","kind":"file","target":"~/.codex/plugins/cache/created-by-me-remote/dev-6ad7066dd0b8819193d4712f2fe07893/.tmpmGpJaQ","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:30:56.279Z","run":"dcccd9ca","action":"write","kind":"file","target":"~/.codex/plugins/cache/created-by-me-remote/dev-6adc5019feb48191b336d014d6c9dce7/.tmpdmzpY0","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:30:56.280Z","run":"dcccd9ca","action":"write","kind":"file","target":"~/.codex/plugins/cache/openai-curated-remote/sites/.tmpMHCCU1","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:31:22.574Z","run":"dcccd9ca","action":"write","kind":"file","target":"~/.npm/_logs/2026-11-04T16_31_22_522Z-debug-0.log","verdict":"denied","source":"kernel"}

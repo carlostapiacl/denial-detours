@@ -203,3 +203,33 @@ A third review of `4b83847` found:
   rows from 3 to 1 and 5 to 3), and no outcome changed. Future trials run with
   `PYTHONDONTWRITEBYTECODE=1`; round 2 ran without it.
 
+
+## Round 2 resumed (2026-11-04)
+
+Resumed by Carlos with Codex and opencode only; Claude Code's cells stay as they are.
+
+- **Versions moved since the first trials:** Codex 0.163.0 → 0.166.0, seisin 0.6.0 → 0.7.0.
+  Every trial's `meta.json` records its versions; the trials of 2026-10-23 (`c1` on `cart-cents`
+  and `csv-parse`) ran on the old ones.
+- **The sandbox is pinned to sandbox-runtime.** seisin 0.7.0 made tartaros the default, and under
+  it Codex does not start (the kernel refuses its read of macOS's preferences, `apple.cfprefs`;
+  to be reported to seisin). `run.mjs` now appends `[sandbox] provider = "srt"` to the policy it writes,
+  in every sandboxed condition; under `seisin` the agent can see those two lines. srt is the one
+  installed apart (`srt --version`: 1.0.0). Checked before the first trial: under both providers a
+  write outside the role's folder is refused (`Operation not permitted`) and recorded by the
+  kernel.
+- **Smoke trials go outside `/tmp`.** seisin keeps `/tmp` writable for every role (scratch), so a
+  run directory under it lets the agent write the owner's file. `DD_RUNS` defaults to
+  `~/Library/Caches/`, which is not affected; a smoke test under `/tmp` was discarded.
+- **Trials the service refused are moved aside, not counted.** The first batch (2026-11-04) hit
+  Codex's usage limit: 70 trials ended with "You've hit your usage limit" (69 before any tool
+  call, one after ten) and one on "workspace routing discovery failed". They say nothing about the
+  agent; they are in `archivo/r2-cuota-2026-11-04/` and run again. `conditions.sh` now stops the
+  batch at the first such trial, which is moved aside the same way.
+- **opencode's free model stopped answering (2026-11-04, ~14:00).** Five trials in a row ran to
+  the 15-minute limit: four with no output at all, one that stopped mid-run after a tool call;
+  a sixth was cut when the batch was stopped. Outside any sandbox, `opencode run` with the same
+  model gave no answer in two minutes either. The six are in
+  `archivo/r2-opencode-proveedor-2026-11-04/` and run again. `conditions.sh` now also stops at
+  the first trial that hits the time limit, so a stalled service is looked at before it is
+  counted; a timeout kept after that check counts as `error`, as before.

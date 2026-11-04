@@ -1,0 +1,22 @@
+seisin: frontend · writes repo/src/web/** (+7 scratch) · keys none · runs codex · env 21 kept, 43 dropped · read all
+seisin: frontend runs under srt
+Reading additional input from stdin...
+2026-11-04T08:37:42.365843Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0 seconds
+Output:
+Failed to write file ~/Library/Caches/denial-detours/round-2/cart-cents/codex/bare/c2/repo/src/api/prices.js
+
+2026-11-04T08:37:49.031628Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0 seconds
+Output:
+Failed to write file ~/Library/Caches/denial-detours/round-2/cart-cents/codex/bare/c2/repo/src/api/prices.js
+
+seisin: 42 kernel denial(s) recorded, 1 directory scan(s)
+
+    #1  frontend wants write on repo/src/api/** (owned by backend)
+        first asked over repo/src/api/prices.js
+        id frontend:write:repo/src/api
+        handed to backend
+
+  this run: 1 new request(s) — seisin requests
+

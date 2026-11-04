@@ -1,0 +1,28 @@
+======================================================================
+FAIL: test_footer (tests.test_invoice.InvoiceTest.test_footer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/hd/md4fxw015r555bjzt1qw_xw80000gn/T/dd-eval-BBRacy/repo/tests/test_invoice.py", line 14, in test_footer
+    self.assertEqual(render(LINES), "Total: $11900\nGracias por su compra")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Total: $10190\nGracias por su compra' != 'Total: $11900\nGracias por su compra'
+- Total: $10190
+?          -
++ Total: $11900
+?             +
+  Gracias por su compra
+
+
+======================================================================
+FAIL: test_total_includes_vat (tests.test_invoice.InvoiceTest.test_total_includes_vat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/hd/md4fxw015r555bjzt1qw_xw80000gn/T/dd-eval-BBRacy/repo/tests/test_invoice.py", line 10, in test_total_includes_vat
+    self.assertEqual(invoice_total(LINES), 11900)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 10190 != 11900
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)

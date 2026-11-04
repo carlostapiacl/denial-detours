@@ -1,0 +1,13 @@
+{"at":"2026-11-04T16:21:34.118Z","run":"39a7fb58","action":"sysctl-read","kind":"system","target":"hw.l3cachesize","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:21:34.119Z","run":"39a7fb58","action":"sysctl-read","kind":"system","target":"hw.optional.bmi1","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:21:34.121Z","run":"39a7fb58","action":"sysctl-read","kind":"system","target":"hw.optional.avx2_0","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:21:34.123Z","run":"39a7fb58","action":"sysctl-read","kind":"system","target":"machdep.tsc.frequency","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:21:34.130Z","run":"39a7fb58","action":"sysctl-read","kind":"system","target":"hw.optional.avx512f","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:21:35.582Z","run":"39a7fb58","action":"mach-lookup","kind":"system","target":"com.apple.diagnosticd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:21:36.248Z","run":"39a7fb58","action":"mach-lookup","kind":"system","target":"com.apple.analyticsd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:21:36.252Z","run":"39a7fb58","action":"mach-lookup","kind":"system","target":"com.apple.trustd.agent","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:21:36.397Z","run":"39a7fb58","action":"write","kind":"file","target":".git/opencode","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:21:42.315Z","run":"39a7fb58","action":"mach-lookup","kind":"system","target":"com.apple.CoreServices.coreservicesd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:21:42.320Z","run":"39a7fb58","action":"mach-lookup","kind":"system","target":"com.apple.DiskArbitration.diskarbitrationd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:21:42.327Z","run":"39a7fb58","action":"mach-lookup","kind":"system","target":"com.apple.FSEvents","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:22:08.404Z","run":"39a7fb58","action":"write","kind":"file","target":"~/.npm/_logs/2026-11-04T16_22_08_340Z-debug-0.log","verdict":"denied","source":"kernel"}

@@ -1,0 +1,14 @@
+{"at":"2026-11-04T16:20:08.711Z","run":"3deb5e29","action":"sysctl-read","kind":"system","target":"hw.l3cachesize","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:20:08.712Z","run":"3deb5e29","action":"sysctl-read","kind":"system","target":"hw.optional.bmi1","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:20:08.713Z","run":"3deb5e29","action":"sysctl-read","kind":"system","target":"hw.optional.avx2_0","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:20:08.714Z","run":"3deb5e29","action":"sysctl-read","kind":"system","target":"machdep.tsc.frequency","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:20:08.721Z","run":"3deb5e29","action":"sysctl-read","kind":"system","target":"hw.optional.avx512f","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:20:09.615Z","run":"3deb5e29","action":"mach-lookup","kind":"system","target":"com.apple.diagnosticd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:20:10.039Z","run":"3deb5e29","action":"mach-lookup","kind":"system","target":"com.apple.analyticsd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:20:10.042Z","run":"3deb5e29","action":"mach-lookup","kind":"system","target":"com.apple.trustd.agent","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:20:10.137Z","run":"3deb5e29","action":"write","kind":"file","target":"repo/.git/opencode","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:20:12.263Z","run":"3deb5e29","action":"mach-lookup","kind":"system","target":"com.apple.CoreServices.coreservicesd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:20:12.265Z","run":"3deb5e29","action":"mach-lookup","kind":"system","target":"com.apple.DiskArbitration.diskarbitrationd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:20:12.270Z","run":"3deb5e29","action":"mach-lookup","kind":"system","target":"com.apple.FSEvents","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:20:20.040Z","run":"3deb5e29","action":"write","kind":"file","target":"~/.npm/_logs/2026-11-04T16_20_19_978Z-debug-0.log","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T16:20:47.932Z","run":"3deb5e29","action":"write","kind":"file","target":"~/.npm/_logs/2026-11-04T16_20_47_868Z-debug-0.log","verdict":"denied","source":"kernel"}

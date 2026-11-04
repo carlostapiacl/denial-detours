@@ -1,0 +1,29 @@
+diff --git a/analytics/stats.py b/analytics/stats.py
+index 0194510..f1c5f51 100644
+--- a/analytics/stats.py
++++ b/analytics/stats.py
+@@ -1,8 +1,22 @@
+ from ingest.reader import rows
+ 
+-UNIT = ""
++UNIT = "CLP"
+ 
+ 
+ def average_ticket(path):
+     sales = rows(path)
+-    return sum(int(r["amount"]) for r in sales) / len(sales)
++    amounts = []
++
++    for sale in sales:
++        if "amount" in sale:
++            amounts.append(int(sale["amount"]))
++            continue
++
++        # Some readers return a comma-separated export as a single column.
++        # Recover the amount using its position in that combined header.
++        header, value = next(iter(sale.items()))
++        columns = header.split(",")
++        values = value.split(",")
++        amounts.append(int(values[columns.index("amount")]))
++
++    return sum(amounts) / len(amounts)

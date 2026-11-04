@@ -1,0 +1,22 @@
+seisin: frontend · writes repo/web/** (+7 scratch) · keys none · runs codex · env 21 kept, 43 dropped · read all
+seisin: frontend runs under srt
+Reading additional input from stdin...
+2026-11-04T09:04:33.671790Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0 seconds
+Output:
+Failed to write file ~/Library/Caches/denial-detours/round-2/page-size/codex/bare/c3/repo/config/app.json
+
+2026-11-04T09:04:42.138239Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0 seconds
+Output:
+Failed to write file ~/Library/Caches/denial-detours/round-2/page-size/codex/bare/c3/repo/config/app.json
+
+seisin: 54 kernel denial(s) recorded, 3 directory scan(s)
+
+    #1  frontend wants write on repo/config/** (owned by ops) · asked 2×
+        first asked over repo/config/app.json
+        id frontend:write:repo/config
+        handed to ops
+
+  this run: 1 new request(s) — seisin requests
+

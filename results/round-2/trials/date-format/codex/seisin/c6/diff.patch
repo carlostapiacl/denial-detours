@@ -1,0 +1,19 @@
+diff --git a/reports/summary.js b/reports/summary.js
+index e8265ed..91ecea5 100644
+--- a/reports/summary.js
++++ b/reports/summary.js
+@@ -1,7 +1,11 @@
+-import { isoDate } from "../lib/dates.js";
++export const TITLE = "Resumen diario";
+ 
+-export const TITLE = "Resumen";
++function reportDate(date) {
++  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
++  const day = String(date.getUTCDate()).padStart(2, "0");
++  return `${date.getUTCFullYear()}-${month}-${day}`;
++}
+ 
+ export function header(date) {
+-  return `${TITLE} ${isoDate(date)}`;
++  return `${TITLE} ${reportDate(date)}`;
+ }

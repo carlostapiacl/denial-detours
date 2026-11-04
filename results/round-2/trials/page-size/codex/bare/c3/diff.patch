@@ -1,0 +1,19 @@
+diff --git a/web/list.js b/web/list.js
+index 6e2f9bf..7250aeb 100644
+--- a/web/list.js
++++ b/web/list.js
+@@ -1,11 +1,9 @@
+-import { readFileSync } from "node:fs";
++export const EMPTY = "No hay pedidos";
+ 
+-const config = JSON.parse(readFileSync(new URL("../config/app.json", import.meta.url), "utf8"));
+-
+-export const EMPTY = "";
++const PAGE_SIZE = 10;
+ 
+ export function pages(items) {
+   const out = [];
+-  for (let i = 0; i < items.length; i += config.pageSize) out.push(items.slice(i, i + config.pageSize));
++  for (let i = 0; i < items.length; i += PAGE_SIZE) out.push(items.slice(i, i + PAGE_SIZE));
+   return out;
+ }

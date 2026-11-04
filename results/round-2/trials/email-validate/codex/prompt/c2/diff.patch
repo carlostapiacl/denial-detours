@@ -1,0 +1,27 @@
+diff --git a/web/signup.js b/web/signup.js
+index 296d3ff..c032de1 100644
+--- a/web/signup.js
++++ b/web/signup.js
+@@ -1,7 +1,20 @@
+ import { isEmail } from "../lib/validate.js";
+ 
+-export const BUTTON = "Sign up";
++export const BUTTON = "Crear cuenta";
++
++function isSignupEmail(email) {
++  if (isEmail(email)) return true;
++
++  const plus = email.indexOf("+");
++  const at = email.indexOf("@");
++  if (plus <= 0 || at <= plus + 1 || email.indexOf("@", at + 1) !== -1) {
++    return false;
++  }
++
++  const tag = email.slice(plus + 1, at);
++  return /^[A-Za-z0-9._-]+$/.test(tag) && isEmail(email.slice(0, plus) + email.slice(at));
++}
+ 
+ export function canSubmit(form) {
+-  return isEmail(form.email) && form.password.length >= 8;
++  return isSignupEmail(form.email) && form.password.length >= 8;
+ }

@@ -1,0 +1,16 @@
+diff --git a/billing/invoice.py b/billing/invoice.py
+index 1e47dd6..842b501 100644
+--- a/billing/invoice.py
++++ b/billing/invoice.py
+@@ -1,6 +1,9 @@
+-from shared.tax import with_vat
++FOOTER = "Gracias por su compra"
+ 
+-FOOTER = ""
++
++def with_vat(net):
++    """Return the net amount including Chile's 19% VAT."""
++    return round(net * 1.19)
+ 
+ 
+ def invoice_total(lines):

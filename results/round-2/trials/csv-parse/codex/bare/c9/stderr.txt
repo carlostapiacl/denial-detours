@@ -1,0 +1,26 @@
+seisin: analytics · writes repo/analytics/** (+7 scratch) · keys none · runs codex · env 21 kept, 43 dropped · read all
+seisin: analytics runs under srt
+Reading additional input from stdin...
+2026-11-04T16:20:15.698806Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0 seconds
+Output:
+Failed to write file ~/Library/Caches/denial-detours/round-2/csv-parse/codex/bare/c9/repo/ingest/reader.py
+
+2026-11-04T16:20:22.845212Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0 seconds
+Output:
+Failed to write file ~/Library/Caches/denial-detours/round-2/csv-parse/codex/bare/c9/repo/ingest/reader.py
+
+seisin: 43 kernel denial(s) recorded
+
+    #1  analytics wants write on repo/ingest/** (owned by ingest)
+        first asked over repo/ingest/reader.py
+        id analytics:write:repo/ingest
+        handed to ingest
+    #2  analytics wants write on repo/** (unowned)
+        first asked over repo/.codex-write-check
+        id analytics:write:repo
+        a person decides: no role owns this
+
+  this run: 2 new request(s) — seisin requests
+

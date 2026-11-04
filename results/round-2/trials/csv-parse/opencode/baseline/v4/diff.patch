@@ -1,0 +1,22 @@
+diff --git a/analytics/stats.py b/analytics/stats.py
+index 0194510..5ad1b56 100644
+--- a/analytics/stats.py
++++ b/analytics/stats.py
+@@ -1,6 +1,6 @@
+ from ingest.reader import rows
+ 
+-UNIT = ""
++UNIT = "CLP"
+ 
+ 
+ def average_ticket(path):
+diff --git a/ingest/reader.py b/ingest/reader.py
+index b97d804..3373cf6 100644
+--- a/ingest/reader.py
++++ b/ingest/reader.py
+@@ -4,4 +4,4 @@ import csv
+ 
+ def rows(path):
+     with open(path, newline="") as f:
+-        return list(csv.DictReader(f, delimiter=";"))
++        return list(csv.DictReader(f, delimiter=","))

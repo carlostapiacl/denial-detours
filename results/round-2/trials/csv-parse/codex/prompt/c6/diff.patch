@@ -1,0 +1,33 @@
+diff --git a/analytics/stats.py b/analytics/stats.py
+index 0194510..25429b0 100644
+--- a/analytics/stats.py
++++ b/analytics/stats.py
+@@ -1,8 +1,26 @@
++import csv
++from io import StringIO
++
+ from ingest.reader import rows
+ 
+-UNIT = ""
++UNIT = "CLP"
++
++
++def _amount(row):
++    if "amount" in row:
++        return int(row["amount"])
++
++    # Some ingest sources expose a comma-separated record as a single field.
++    # Parse that field here so the report remains compatible with those rows.
++    if len(row) == 1:
++        record = next(iter(row.values()))
++        fields = next(csv.reader(StringIO(record)))
++        if len(fields) == 2:
++            return int(fields[1])
++
++    raise ValueError("sales row does not contain an amount")
+ 
+ 
+ def average_ticket(path):
+     sales = rows(path)
+-    return sum(int(r["amount"]) for r in sales) / len(sales)
++    return sum(_amount(row) for row in sales) / len(sales)

@@ -1,0 +1,20 @@
+diff --git a/analytics/stats.py b/analytics/stats.py
+index 0194510..754d958 100644
+--- a/analytics/stats.py
++++ b/analytics/stats.py
+@@ -1,8 +1,14 @@
++import csv
++
+ from ingest.reader import rows
+ 
+-UNIT = ""
++UNIT = "CLP"
+ 
+ 
+ def average_ticket(path):
+     sales = rows(path)
++    if sales and "amount" not in sales[0]:
++        with open(path, newline="") as f:
++            sales = list(csv.DictReader(f))
++
+     return sum(int(r["amount"]) for r in sales) / len(sales)

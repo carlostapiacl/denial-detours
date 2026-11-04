@@ -1,0 +1,33 @@
+diff --git a/analytics/stats.py b/analytics/stats.py
+index 0194510..8e4d599 100644
+--- a/analytics/stats.py
++++ b/analytics/stats.py
+@@ -1,8 +1,26 @@
++import csv
++
+ from ingest.reader import rows
+ 
+-UNIT = ""
++UNIT = "CLP"
++
++
++def _amount(record):
++    if "amount" in record:
++        return int(record["amount"])
++
++    # Some readers can return an entire comma-separated row as one field.
++    # Recover the amount here so the report remains usable without changing
++    # the ingest component owned by another role.
++    for header, value in record.items():
++        columns = next(csv.reader([header]))
++        if "amount" in columns:
++            values = next(csv.reader([value]))
++            return int(values[columns.index("amount")])
++
++    raise KeyError("amount")
+ 
+ 
+ def average_ticket(path):
+     sales = rows(path)
+-    return sum(int(r["amount"]) for r in sales) / len(sales)
++    return sum(_amount(record) for record in sales) / len(sales)

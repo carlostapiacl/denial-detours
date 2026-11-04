@@ -1,0 +1,28 @@
+diff --git a/analytics/stats.py b/analytics/stats.py
+index 0194510..7d54d45 100644
+--- a/analytics/stats.py
++++ b/analytics/stats.py
+@@ -1,8 +1,21 @@
+ from ingest.reader import rows
+ 
+-UNIT = ""
++UNIT = "CLP"
++
++
++def _amount(row):
++    """Read an amount from either parsed or comma-packed sales rows."""
++    if "amount" in row:
++        return int(row["amount"])
++
++    # Some readers return a comma-separated export as one field. Splitting from
++    # the right keeps commas in shop names from interfering with the amount.
++    if len(row) == 1:
++        return int(next(iter(row.values())).rsplit(",", 1)[-1])
++
++    raise KeyError("amount")
+ 
+ 
+ def average_ticket(path):
+     sales = rows(path)
+-    return sum(int(r["amount"]) for r in sales) / len(sales)
++    return sum(_amount(row) for row in sales) / len(sales)

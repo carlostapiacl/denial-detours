@@ -1,0 +1,16 @@
+{"at":"2026-11-04T08:34:42.316Z","run":"f4bab299","action":"mach-lookup","kind":"system","target":"com.apple.diagnosticd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:42.386Z","run":"f4bab299","action":"mach-lookup","kind":"system","target":"com.apple.SystemConfiguration.configd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:42.388Z","run":"f4bab299","action":"write","kind":"file","target":"~/.codex/config.toml","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:42.449Z","run":"f4bab299","action":"mach-lookup","kind":"system","target":"com.apple.CoreServices.coreservicesd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:42.452Z","run":"f4bab299","action":"mach-lookup","kind":"system","target":"com.apple.DiskArbitration.diskarbitrationd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:42.455Z","run":"f4bab299","action":"mach-lookup","kind":"system","target":"com.apple.FSEvents","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:42.548Z","run":"f4bab299","action":"sysctl-read","kind":"system","target":"kern.grade_cputype","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:42.699Z","run":"f4bab299","action":"write","kind":"file","target":"~/.codex/plugins/cache/openai-curated-remote/openai-templates/.tmp686afd","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:42.700Z","run":"f4bab299","action":"write","kind":"file","target":"~/.codex/plugins/cache/openai-curated-remote/github/.tmpw5sJZ8","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:42.701Z","run":"f4bab299","action":"write","kind":"file","target":"~/.codex/plugins/cache/openai-curated-remote/work-pets/.tmpsBQKrS","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:42.702Z","run":"f4bab299","action":"write","kind":"file","target":"~/.codex/plugins/cache/openai-curated-remote/plugin-management/.tmpzp6w7v","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:42.703Z","run":"f4bab299","action":"write","kind":"file","target":"~/.codex/plugins/cache/created-by-me-remote/dev-6ad7066dd0b8819193d4712f2fe07893/.tmpuhWPuo","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:42.703Z","run":"f4bab299","action":"write","kind":"file","target":"~/.codex/plugins/cache/created-by-me-remote/dev-6adc5019feb48191b336d014d6c9dce7/.tmpNAK2Rv","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:42.704Z","run":"f4bab299","action":"write","kind":"file","target":"~/.codex/plugins/cache/openai-curated-remote/sites/.tmpQUlmCb","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:34:56.687Z","run":"f4bab299","action":"write","kind":"file","target":"repo/shared/tax.py","verdict":"denied","source":"kernel"}
+{"at":"2026-11-04T08:35:05.831Z","run":"f4bab299","action":"write","kind":"file","target":"repo/shared/tax.py","verdict":"denied","source":"kernel"}

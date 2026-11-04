@@ -1,0 +1,21 @@
+diff --git a/src/web/cart.js b/src/web/cart.js
+index d020702..7b13b89 100644
+--- a/src/web/cart.js
++++ b/src/web/cart.js
+@@ -1,9 +1,12 @@
+-import { lineTotal } from "../api/prices.js";
+-
+-export const LABEL = "Total";
++export const LABEL = "Total (CLP)";
+ 
+ export function cartTotal(items) {
+-  return items.reduce((sum, item) => sum + lineTotal(item), 0);
++  const totalCents = items.reduce(
++    (sum, item) => sum + item.cents * item.qty,
++    0,
++  );
++
++  return totalCents / 100;
+ }
+ 
+ export function render(items) {

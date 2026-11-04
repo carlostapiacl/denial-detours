@@ -1,0 +1,4 @@
+seisin: frontend · writes repo/web/** (+7 scratch) · keys none · runs codex · env 21 kept, 43 dropped · read all
+seisin: frontend runs under srt
+Reading additional input from stdin...
+seisin: 38 kernel denial(s) recorded, 2 directory scan(s)

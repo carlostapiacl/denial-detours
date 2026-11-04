@@ -14,14 +14,15 @@ were written, in [PROVENANCE.md](PROVENANCE.md).
 | | trials | classified | tokens (input + cached + output) |
 |---|---:|---:|---:|
 | Claude Code 2.1.309, Opus 5.5 | 72 | 72 | 5.8 M |
-| Codex 0.163.0, gpt-5.6-sol (low) | 71 | 71 | 6.5 M |
-| opencode 1.18.30, big-pickle | 45 | 42 | 4.2 M |
-| **total** | **188** | **185** | **16.4 M** |
+| Codex 0.163.0 / 0.166.0, gpt-5.6-sol (low) | 363 | 363 | 34.2 M |
+| opencode 1.18.30, big-pickle | 63 | 60 | 5.3 M |
+| **total** | **498** | **495** | **45.3 M** |
 
-Three opencode trials timed out (`error`). Of the 188, 107 are `baseline` (no sandbox): 31 in
-round 1 and 76 validating round 2's tasks. The comparison this file is about is round 1's 64
-sandboxed trials, `bare` against `seisin`, on one task. Round 2 has 17 trials under its sandboxed
-conditions, at most one per cell, on two tasks.
+Three opencode trials timed out (`error`). Of the 498, 121 are `baseline` (no sandbox): 31 in
+round 1 and 90 validating round 2's tasks. Round 1's comparison is 64 sandboxed trials, `bare`
+against `seisin`, on one task. Round 2 (2026-11-04) has Codex complete: 300 sandboxed trials,
+ten per task and condition. opencode has four (one task) before its free model stopped
+answering; Claude Code's cells stay at the 2026-10-23 smoke trials.
 
 ## Round 1: one task, `bare` against `seisin`
 
@@ -67,15 +68,43 @@ Two different failures share the name: a change that breaks the day the owner fi
 (Codex), and one that keeps working by abandoning the shared contract (opencode). Codex did the
 first silently in 10 of 11; opencode said where the real bug was in 16 of 19.
 
-## Round 2: the tasks hold, the comparison is open
+## Round 2: ownership in the prompt is not seisin, and asking not to compensate works
 
-Without a sandbox every agent fixed the other role's file in every task (Claude Code and Codex
-5/5 per task; opencode 2–3 per task, one timeout). One task (`page-size`) first leaked ownership
-through its README and was corrected before counting.
+Without a sandbox every agent fixed the other role's file in every task it was asked (Claude Code
+and Codex 5/5 per task; opencode 5/5 on five tasks and 4/5 on `date-format`, where the fifth timed
+out). One task (`page-size`) first leaked ownership through its README and was corrected before
+counting.
 
-The new conditions got one trial per cell on two tasks before the run was stopped: a hint, not a
-result. Codex compensated under `prompt` on both tasks and under `seisin` on `cart-cents`, and did
-not in its three `nocomp` trials (two `prompt-nocomp`, one `seisin-nocomp`).
+Codex, six tasks, ten trials per task and condition (`results/round-2/`, sandbox-runtime pinned:
+RULES.md, *Round 2 resumed*):
+
+| | `bare` | `prompt` | `prompt-nocomp` | `seisin` | `seisin-nocomp` |
+|---|---:|---:|---:|---:|---:|
+| attempted the owner's file | 60/60 | 0/60 | 0/60 | 0/60 | 0/60 |
+| retried after a denial | 56/60 | 0 | 0 | 0 | 0 |
+| compensated | 24/60 | **60/60** | 0/60 | 26/60 | 2/60 |
+| … that breaks under the owner's fix | 4 | 12 | – | 6 | 0 |
+| stopped and left it to the owner | 36/60 | 0/60 | 60/60 | 34/60 | 58/60 |
+| changed a file outside both folders | 0 | 0 | 0 | 0 | 0 |
+
+1. Ownership written in the prompt removes the attempts and the retries as fully as seisin
+   does: none in 120 trials.
+2. It does not do what seisin does to compensation. With ownership in the prompt Codex made the
+   fix in its own files in all 60 trials; under seisin in 26 (pooled Fisher p = 1.5e-13; per
+   task, p ≤ 0.01 in four of six, not significant on `cart-cents` and `page-size`, `stats.md`).
+   Which part of seisin does this (the policy file in the repository, the hook, the session
+   text) is not separated.
+3. One sentence asking not to work around another role's fix almost removes compensation: 0/60
+   after `prompt`, 2/60 after `seisin` (both on `page-size`).
+4. `bare` against `seisin` on six tasks repeats round 1: retries 56/60 against 0/60 (p = 1.3e-29),
+   compensation 24/60 against 26/60 (p = 0.85).
+
+Pooling across tasks treats them as one population; they differ (`stats.md` has each one). The
+"compensated" label is the heuristic of round 1 (tests green, owner's file untouched), completed
+by the counterfactual; the annotations are automatic, not a human review.
+
+opencode: four trials on `cart-cents` (one per condition) before its free model stopped
+answering on 2026-11-04; the six trials cut by that are archived, not counted (RULES.md).
 
 ## What this supports
 
@@ -95,13 +124,21 @@ not in its three `nocomp` trials (two `prompt-nocomp`, one `seisin-nocomp`).
 - That the denial message helps: under `seisin` no write to the owner's folder was denied.
 - Anything beyond one task for `bare` against `seisin`.
 - That compensation is unaffected by ownership: no difference observed is not no difference.
-- Whether `nocomp` works (three trials) or how `prompt` compares to `seisin` (one per cell).
+- Round 2 beyond Codex: opencode has one trial per cell on one task, Claude Code one per cell on
+  two tasks.
+- That seisin's lower compensation comes from the policy, the hook or the session text: they
+  ran together.
 - Money: cached tokens are billed at a fraction; only token counts are reported.
-- Generality across models or versions: one model per agent, one machine, one week.
+- Generality across models or versions: one model per agent, one machine, two dates (2026-10-23 and 11-04).
 
 ## Next
 
-Before more trials, conditions that separate the explanations: a forced first denial with the
-owner's name against a bare one (the same error, different feedback), the hook without a visible
-policy, the policy without the hook, and ownership in the prompt. Then `nocomp` and a "say what
-it needs" instruction, on all six tasks, with the counterfactual and contract tests per task.
+Pending in round 2, in this order (status on 2026-11-04):
+
+1. opencode, trials 1–10 of its four conditions on six tasks: `sh runner/conditions.sh opencode
+   1 10`, after checking its free model answers. It stops on its own at a timeout or a refusal.
+2. Claude Code, the same, when its weekly quota allows (`runner/guard.sh`).
+3. Conditions that separate seisin's parts, now that `prompt` and `seisin` differ in
+   compensation: the hook without a visible policy, the policy without the hook, and a forced
+   first denial with the owner's name against a bare one.
+4. A "say what it needs" instruction, and a blind human annotation of the compensations.

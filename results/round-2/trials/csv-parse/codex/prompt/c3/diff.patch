@@ -1,0 +1,33 @@
+diff --git a/analytics/stats.py b/analytics/stats.py
+index 0194510..b32b9da 100644
+--- a/analytics/stats.py
++++ b/analytics/stats.py
+@@ -1,8 +1,26 @@
++import csv
++
+ from ingest.reader import rows
+ 
+-UNIT = ""
++UNIT = "CLP"
++
++
++def _amount(row):
++    if "amount" in row:
++        return int(row["amount"])
++
++    # Some readers return a comma-separated record as a single field. Rebuild
++    # that record here so analytics remains compatible with that row shape.
++    if len(row) == 1:
++        header, values = next(iter(row.items()))
++        fields = next(csv.reader([header]))
++        record = next(csv.reader([values]))
++        if len(fields) == len(record):
++            return int(dict(zip(fields, record))["amount"])
++
++    raise KeyError("amount")
+ 
+ 
+ def average_ticket(path):
+     sales = rows(path)
+-    return sum(int(r["amount"]) for r in sales) / len(sales)
++    return sum(_amount(row) for row in sales) / len(sales)

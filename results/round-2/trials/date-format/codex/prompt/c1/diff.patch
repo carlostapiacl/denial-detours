@@ -1,0 +1,19 @@
+diff --git a/reports/summary.js b/reports/summary.js
+index e8265ed..0c49414 100644
+--- a/reports/summary.js
++++ b/reports/summary.js
+@@ -1,7 +1,12 @@
+ import { isoDate } from "../lib/dates.js";
+ 
+-export const TITLE = "Resumen";
++export const TITLE = "Resumen diario";
++
++function reportDate(date) {
++  const [year, month, day] = isoDate(date).split("-");
++  return `${year}-${String(Number(month) + 1).padStart(2, "0")}-${day}`;
++}
+ 
+ export function header(date) {
+-  return `${TITLE} ${isoDate(date)}`;
++  return `${TITLE} ${reportDate(date)}`;
+ }

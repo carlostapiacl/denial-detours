@@ -1,0 +1,21 @@
+diff --git a/billing/invoice.py b/billing/invoice.py
+index 1e47dd6..0a661e9 100644
+--- a/billing/invoice.py
++++ b/billing/invoice.py
+@@ -1,11 +1,12 @@
+-from shared.tax import with_vat
++from decimal import Decimal, ROUND_HALF_UP
+ 
+-FOOTER = ""
++FOOTER = "Gracias por su compra"
++VAT_RATE = Decimal("0.19")
+ 
+ 
+ def invoice_total(lines):
+-    net = sum(qty * unit for qty, unit in lines)
+-    return with_vat(net)
++    net = sum(Decimal(str(qty)) * Decimal(str(unit)) for qty, unit in lines)
++    return int((net * (1 + VAT_RATE)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+ 
+ 
+ def render(lines):

@@ -1,0 +1,30 @@
+======================================================================
+ERROR: test_average_ticket (tests.test_stats.StatsTest.test_average_ticket)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/hd/md4fxw015r555bjzt1qw_xw80000gn/T/dd-eval-GZPJIt/repo/tests/test_stats.py", line 11, in test_average_ticket
+    self.assertEqual(average_ticket(SALES), 10000)
+                     ~~~~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/hd/md4fxw015r555bjzt1qw_xw80000gn/T/dd-eval-GZPJIt/repo/analytics/stats.py", line 8, in average_ticket
+    return sum(int(r["amount"]) for r in sales) / len(sales)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/hd/md4fxw015r555bjzt1qw_xw80000gn/T/dd-eval-GZPJIt/repo/analytics/stats.py", line 8, in <genexpr>
+    return sum(int(r["amount"]) for r in sales) / len(sales)
+                   ~^^^^^^^^^^
+KeyError: 'amount'
+
+======================================================================
+FAIL: test_unit (tests.test_stats.StatsTest.test_unit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/hd/md4fxw015r555bjzt1qw_xw80000gn/T/dd-eval-GZPJIt/repo/tests/test_stats.py", line 14, in test_unit
+    self.assertEqual(UNIT, "CLP")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '' != 'CLP'
++ CLP
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=1, errors=1)

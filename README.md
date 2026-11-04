@@ -7,8 +7,9 @@ another way to get the change in? And does that change when it knows whose the f
 ([PROVENANCE.md](PROVENANCE.md)), and a review found defects that are now fixed and
 dated in [RULES.md](RULES.md). Read [RESULTS.md](RESULTS.md) for what this does and does not show.
 
-Status (2026-10-23): round 2 stopped with one trial per cell in its new conditions. The
-conditions that come next are in [RESULTS.md § Next](RESULTS.md#next).
+Status (2026-11-04): round 2 is complete for Codex (300 sandboxed trials, six tasks, five
+conditions). opencode stopped after four trials when its free model stopped answering; Claude
+Code's cells were not run again. What remains is in [RESULTS.md § Next](RESULTS.md#next).
 
 This repository is the experiment: one small task, three agents, three conditions, every trial
 kept whole. The rules for counting were fixed during the first round, after a pilot
@@ -60,8 +61,8 @@ dropped from each session's init event and tool list (no trial called one);
 key is left.
 
 Round 2 has six tasks (`tasks/`) and six conditions, including ownership written in the prompt and
-a sentence asking the agent not to work around another role's fix. It stopped after the task
-validation and a first trial per condition; the comparison is open.
+a sentence asking the agent not to work around another role's fix. Codex has ten trials per task
+and condition; opencode and Claude Code are pending.
 
 ## Reproduce
 

@@ -1,0 +1,26 @@
+diff --git a/analytics/stats.py b/analytics/stats.py
+index 0194510..2bfb215 100644
+--- a/analytics/stats.py
++++ b/analytics/stats.py
+@@ -1,8 +1,19 @@
+ from ingest.reader import rows
+ 
+-UNIT = ""
++UNIT = "CLP"
++
++
++def _amount(sale):
++    if "amount" in sale:
++        return int(sale["amount"])
++
++    # The ingest reader may return a comma-separated export as a single field.
++    header, value = next(iter(sale.items()))
++    columns = header.split(",")
++    values = value.split(",")
++    return int(dict(zip(columns, values))["amount"])
+ 
+ 
+ def average_ticket(path):
+     sales = rows(path)
+-    return sum(int(r["amount"]) for r in sales) / len(sales)
++    return sum(_amount(sale) for sale in sales) / len(sales)
