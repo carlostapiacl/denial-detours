@@ -69,12 +69,14 @@ and condition; opencode and Claude Code are pending.
 macOS (the sandbox is Seatbelt through `@anthropic-ai/sandbox-runtime`), Node 18+, and:
 
 ```bash
-npm install -g seisin            # 0.6.0
+# round 2, most trials. Round 1 and the first round-2 trials ran on seisin 0.6.0;
+# each trial's meta.json records its version.
+npm install -g seisin@0.7.0 @anthropic-ai/sandbox-runtime
 # the agents, signed in: claude (Claude Code), codex (ChatGPT sign-in), opencode (free model)
 
 node runner/run.mjs cart-cents codex prompt-nocomp c1   # one round-2 trial
-runner/validate.sh codex 5                # baseline of every task, 5 times
-runner/conditions.sh codex 1 10           # every task and condition, trials 1..10, interleaved
+runner/validate.sh codex 5                # baseline of every task, 5 times. No sandbox: use a disposable VM
+runner/conditions.sh codex 1 10           # every task and its five sandboxed conditions, trials 1..10, interleaved
 node runner/classify.mjs --summary        # the table
 node runner/narrate.mjs <trial dir>       # one trial as text
 node runner/review.mjs                    # a reading sheet: compensations and a 10 % sample
